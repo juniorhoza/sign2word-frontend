@@ -92,11 +92,11 @@ export function SearchBar({ value, onChange }: { value: string; onChange: (v: st
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && onChange("")}
-        placeholder="Search for a word, letter or number"
+        placeholder="Search a word, letter or number"
         aria-label="Search signs"
         autoComplete="off"
         spellCheck={false}
-        className="h-13 w-full rounded-full border border-line bg-surface pl-12 pr-12 text-[17px] text-ink shadow-(--shadow-card) outline-none transition-[box-shadow,border-color] duration-300 placeholder:text-ink-3 focus:border-accent focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_18%,transparent)] [&::-webkit-search-cancel-button]:appearance-none"
+        className="h-13 w-full rounded-full border border-line bg-surface pl-12 pr-12 text-base sm:text-[17px] text-ink shadow-(--shadow-card) outline-none transition-[box-shadow,border-color] duration-300 placeholder:text-ink-3 focus:border-accent focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_18%,transparent)] [&::-webkit-search-cancel-button]:appearance-none"
       />
       {value ? (
         <button
@@ -167,7 +167,7 @@ export function SearchResults({
       <p className="mb-5 text-center text-sm text-ink-3">
         {hits.length} lesson{hits.length === 1 ? "" : "s"} found
       </p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {hits.slice(0, 30).map((h, i) => {
           const first = h.matches[0] ?? h.theme.signs[0];
           return (

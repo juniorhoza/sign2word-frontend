@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 import SiteNav from "@/components/SiteNav";
 import { OG_DEFAULTS, TWITTER_DEFAULTS } from "@/lib/site";
 
@@ -17,10 +18,7 @@ const geistMono = Geist_Mono({
 // The site's public address, used to turn relative links (like the share image)
 // into full URLs. Set NEXT_PUBLIC_SITE_URL when you build for production, e.g.
 // NEXT_PUBLIC_SITE_URL=https://sign-to-speech.example.com npm run build
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-  "http://localhost:3000";
+const siteUrl = new URL("https://sign-to-speech.hlfj.dev/")
 
 const description =
   "Sign ASL letters, numbers and words to your webcam and hear them spoken aloud. Learn ASL with lessons, camera practice and quizzes. Runs entirely in your browser.";
@@ -45,6 +43,9 @@ export const metadata: Metadata = {
     "hand tracking",
     "MediaPipe",
     "TensorFlow.js",
+    "machine learning",
+    "computer vision",
+    
   ],
   authors: [{ name: "Frank Junior Hoza Longfor", url: "https://hlfj.dev" }],
   creator: "Frank Junior Hoza Longfor",
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-canvas font-sans text-ink pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:pb-0">
         <SiteNav />
+        <Analytics />
         {children}
         <footer className="mx-auto w-full max-w-6xl px-5 pb-10 pt-6">
           <div className="flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
