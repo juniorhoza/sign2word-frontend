@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SiteNav from "@/components/SiteNav";
+import { OG_DEFAULTS, TWITTER_DEFAULTS } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,9 +14,54 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// The site's public address, used to turn relative links (like the share image)
+// into full URLs. Set NEXT_PUBLIC_SITE_URL when you build for production, e.g.
+// NEXT_PUBLIC_SITE_URL=https://sign-to-speech.example.com npm run build
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+  "http://localhost:3000";
+
+const description =
+  "Sign ASL letters, numbers and words to your webcam and hear them spoken aloud. Learn ASL with lessons, camera practice and quizzes. Runs entirely in your browser.";
+const shareTitle = "Sign to Speech | Turn ASL signs into speech";
+
 export const metadata: Metadata = {
   title: "Sign to Speech",
-  description: "Sign ASL letters, numbers and words to your webcam and hear them spoken aloud.",
+  description,
+  applicationName: "Sign to Speech",
+  metadataBase: new URL(siteUrl),
+  keywords: [
+    "ASL",
+    "American Sign Language",
+    "sign language",
+    "sign language to speech",
+    "sign language translator",
+    "fingerspelling",
+    "learn ASL",
+    "ASL alphabet",
+    "accessibility",
+    "deaf",
+    "hand tracking",
+    "MediaPipe",
+    "TensorFlow.js",
+  ],
+  authors: [{ name: "Frank Junior Hoza Longfor", url: "https://hlfj.dev" }],
+  creator: "Frank Junior Hoza Longfor",
+  category: "accessibility",
+  // Each page sets its own canonical URL (alternates.canonical) so pages don't all
+  // point at the home page.
+  openGraph: {
+    title: shareTitle,
+    description,
+    ...OG_DEFAULTS,
+    url: "/",
+  },
+  twitter: {
+    ...TWITTER_DEFAULTS,
+    title: shareTitle,
+    description,
+  },
 };
 
 export const viewport: Viewport = {
