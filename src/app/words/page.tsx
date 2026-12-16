@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
+import { OG_DEFAULTS, TWITTER_DEFAULTS } from "@/lib/site";
 import SignToSpeech from "@/components/SignToSpeech";
 import Page, { PageHeader } from "@/components/ui/Page";
 import Tips from "@/components/ui/Tips";
 import { Lock, Pause, Person } from "@/components/ui/icons";
 
+const title = "Words · Sign to Speech";
+const description = "Sign whole ASL words, with one or both hands, and hear them spoken aloud.";
+
 export const metadata: Metadata = {
-  title: "Words · Sign to Speech",
-  description: "Sign whole ASL words, with one or both hands, and hear them spoken aloud.",
+  title,
+  description,
+  alternates: { canonical: "/words/" },
+  openGraph: { ...OG_DEFAULTS, title, description, url: "/words/" },
+  twitter: { ...TWITTER_DEFAULTS, title, description },
 };
 
 export default function WordsPage() {

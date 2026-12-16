@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import SignToSpeech from "@/components/SignToSpeech";
 import Page, { PageHeader } from "@/components/ui/Page";
 import Tips from "@/components/ui/Tips";
 import { ChevronRight, Lock, Repeat, Sun } from "@/components/ui/icons";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

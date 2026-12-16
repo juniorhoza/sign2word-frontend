@@ -13,7 +13,7 @@ export default function Tips({
       <Reveal>
         <h2 className="mb-8 text-center text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h2>
       </Reveal>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {items.map((t, i) => (
           <Reveal key={t.title} delay={i * 110}>
             <div className="card h-full p-6 sm:p-7">

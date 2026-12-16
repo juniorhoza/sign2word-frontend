@@ -36,7 +36,7 @@ export default function LearnHub() {
 
       {!searching && (
         <>
-          <section className="grid animate-fade-up gap-4 sm:grid-cols-3" style={{ animationDelay: "300ms" }}>
+          <section className="grid animate-fade-up grid-cols-3 gap-2.5 sm:gap-4" style={{ animationDelay: "300ms" }}>
             <Stat
               icon={<Flame className="size-5" />}
               tint="text-[#ff9f0a] bg-[#ff9f0a]/12"
@@ -51,7 +51,7 @@ export default function LearnHub() {
               value={
                 <>
                   {mastered}
-                  <span className="text-ink-3"> / {new Set(all).size}</span>
+                  <span className="block text-base text-ink-3 sm:inline sm:text-4xl"> / {new Set(all).size}</span>
                 </>
               }
               hint="Three right in a row masters a sign."
@@ -67,7 +67,7 @@ export default function LearnHub() {
 
           {review.length > 0 && (
             <Section title="Review" subtitle="Signs you've missed lately, gathered in one place.">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {review.map((t, i) => (
                   <Reveal key={t.id} delay={(i % 3) * 90}>
                     <ThemeCard theme={t} progress={progress} accent="bad" />
@@ -84,7 +84,7 @@ export default function LearnHub() {
                 scripts/learn/make_learn_media.py.
               </p>
             )}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {letterThemes.map((t, i) => (
                 <Reveal key={t.id} delay={(i % 4) * 80}>
                   <ThemeCard
@@ -110,7 +110,7 @@ export default function LearnHub() {
                     The word model isn&apos;t installed yet: watch the clips and take the multiple-choice quiz for now.
                   </p>
                 )}
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {wordThemes.map((t, i) => (
                     <Reveal key={t.id} delay={(i % 3) * 90}>
                       <ThemeCard theme={t} progress={progress} />
@@ -234,13 +234,14 @@ function Stat({
   hint: string;
 }) {
   return (
-    <div className="card p-6">
-      <div className="flex items-center gap-3">
-        <span className={`grid size-9 place-items-center rounded-full ${tint}`}>{icon}</span>
-        <p className="text-sm font-medium text-ink-2">{label}</p>
+    <div className="card min-w-0 p-4 sm:p-6">
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+        <span className={`grid size-8 shrink-0 place-items-center rounded-full sm:size-9 ${tint}`}>{icon}</span>
+        <p className="text-xs font-medium leading-tight text-ink-2 sm:text-sm">{label}</p>
       </div>
-      <p className="mt-4 text-4xl font-semibold tracking-tight text-ink tabular-nums">{value}</p>
-      <p className="mt-1 text-sm text-ink-3">{hint}</p>
+      <p className="mt-3 text-2xl font-semibold tracking-tight text-ink tabular-nums sm:mt-4 sm:text-4xl">{value}</p>
+      {/* The hint is a nice-to-have; phones keep the row compact without it. */}
+      <p className="mt-1 hidden text-sm text-ink-3 sm:block">{hint}</p>
     </div>
   );
 }

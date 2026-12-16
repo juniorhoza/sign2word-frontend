@@ -382,3 +382,8 @@ body {
     animation: none !important;
   }
 }
+
+/* Safety net: nothing may widen the page sideways (phones would zoom the whole site out). */
+body {
+  overflow-x: clip;
+}

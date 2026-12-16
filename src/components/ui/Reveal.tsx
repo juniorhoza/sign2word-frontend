@@ -32,7 +32,7 @@ export default function Reveal({
   }, []);
 
   return (
-    <div ref={ref} data-shown={shown} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <div ref={ref} data-shown={shown} className={`reveal min-w-0 ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
   );
