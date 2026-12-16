@@ -1,0 +1,47 @@
+// Short handshape descriptions, shown with (or instead of) the reference photo.
+// Signs are described for the right hand, as seen by the signer.
+export const SIGN_TIPS: Record<string, string> = {
+  A: "Make a fist with your thumb resting against the side of your index finger.",
+  B: "Hold four fingers straight up and together, with your thumb folded across your palm.",
+  C: "Curve your fingers and thumb into the shape of a C.",
+  D: "Point your index finger up. Touch your thumb to your middle, ring and little fingers to make a circle.",
+  E: "Curl your fingertips down to rest on your thumb, which is tucked across your palm.",
+  F: "Touch your index finger to your thumb in a circle. Hold the other three fingers up and spread.",
+  G: "Point your index finger sideways, with your thumb parallel above it. Other fingers closed.",
+  H: "Point your index and middle fingers sideways, together, palm facing you.",
+  I: "Raise your little finger. The other fingers make a fist with the thumb across them.",
+  J: "Make an I, then draw a J in the air with your little finger.",
+  K: "Raise your index and middle fingers in a V, with your thumb touching the middle finger between them.",
+  L: "Raise your index finger and stick your thumb out to make an L.",
+  M: "Tuck your thumb under your first three fingers.",
+  N: "Tuck your thumb under your first two fingers.",
+  O: "Touch all your fingertips to your thumb to make an O.",
+  P: "Make a K and point it down, with your middle finger toward the floor.",
+  Q: "Make a G and point it down, index finger and thumb toward the floor.",
+  R: "Cross your middle finger over your index finger, both pointing up.",
+  S: "Make a fist with your thumb across the front of your fingers.",
+  T: "Make a fist with your thumb tucked between your index and middle fingers.",
+  U: "Hold your index and middle fingers up and together.",
+  V: "Hold your index and middle fingers up and spread apart.",
+  W: "Hold your index, middle and ring fingers up and spread. Your thumb holds your little finger down.",
+  X: "Raise your index finger and bend it into a hook. Other fingers closed.",
+  Y: "Stick out your thumb and little finger. Other fingers closed.",
+  Z: "Point your index finger and draw a Z in the air.",
+  "0": "Touch your fingertips to your thumb in an O, a little narrower than the letter O.",
+  "1": "Raise your index finger, palm facing you.",
+  "2": "Raise your index and middle fingers, spread, palm facing you.",
+  "3": "Raise your thumb, index and middle fingers.",
+  "4": "Raise four fingers, spread, with your thumb tucked into your palm.",
+  "5": "Spread all five fingers, palm facing out.",
+  "6": "Touch your thumb to your little finger. The other three fingers stay up.",
+  "7": "Touch your thumb to your ring finger. The other fingers stay up.",
+  "8": "Touch your thumb to your middle finger. The other fingers stay up.",
+  "9": "Touch your thumb to your index finger. The other fingers stay up.",
+};
+
+// Look-alikes the letter model mixes up. Shown as a hint when you're close.
+export const LOOK_ALIKES: Record<string, string[]> = {
+  V: ["2", "K"], "2": ["V"], W: ["6"], "6": ["W"], O: ["0"], "0": ["O"],
+  S: ["T", "A", "E"], T: ["S", "A"], A: ["S", "T"], U: ["R", "H"], R: ["U"], M: ["N"], N: ["M"],
+  F: ["9"], "9": ["F"], D: ["1"], "1": ["D"], K: ["V", "P"], P: ["K"], G: ["Q"], Q: ["G"],
+};
