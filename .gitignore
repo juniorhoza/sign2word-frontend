@@ -1,0 +1,99 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# ---------------------------------------------------------------
+# Node / Next.js
+# ---------------------------------------------------------------
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# build output (next build -> .next, static export -> out)
+/.next/
+/out/
+/build
+/dist
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# vercel / netlify
+.vercel
+.netlify
+
+# ---------------------------------------------------------------
+# Environment and secrets
+# ---------------------------------------------------------------
+.env*
+!.env.example
+*.pem
+*.key
+
+# ---------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ---------------------------------------------------------------
+# Python training scripts (scripts/, scripts/words/, scripts/learn/)
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Training output: only the copies in public/model and public/word-model
+# are used by the site (see README), so the raw training folders stay local.
+/model/
+/scripts/**/model/
+/scripts/**/runs/
+/scripts/**/checkpoints/
+
+# Raw datasets and downloaded videos (MS-ASL, WLASL, ...)
+/data/
+/datasets/
+/scripts/**/data/
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# ---------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------------------------------------------------------------
+# Misc
+# ---------------------------------------------------------------
+*.patch
+*.orig
+*.rej
